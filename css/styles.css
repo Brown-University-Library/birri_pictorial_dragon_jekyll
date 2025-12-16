@@ -31,6 +31,21 @@ p,h1,h2,h3,h4,h5,h6,p+ul {
     margin:0;
   }
 }
+h2,h3,h4,h5,h6 {
+  margin-block-end: 16px;
+  & + p {
+    margin-block-start: 0;
+  }
+}
+p {
+  margin-block: 10px;
+  &:first-child {
+    margin-block-start: 18px;
+  }
+  &:last-child {
+    margin-block-end: 36px;
+  }
+}
 header {
   &>nav>ul {
     list-style: none;
@@ -61,8 +76,9 @@ header {
   &>* {
     grid-column: content;
   }
-  &>p {
-    margin-block: 30px;
+  &>h2 {
+    font-size: 2rem;
+    line-height: 1.2em;
   }
   &>blockquote {
     padding-inline-start: 10px;

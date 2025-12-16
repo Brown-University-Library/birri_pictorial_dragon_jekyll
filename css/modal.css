@@ -18,6 +18,9 @@
     text-align: center;
     flex:0;
   }
+  & h2 {
+    max-width: none;
+  }
 }
 .modalcontainer {
   visibility: hidden;
@@ -48,8 +51,8 @@
     align-items:normal;
     gap:1em;
     max-height: 95vh;
-    & a {
-      color: var(--darklinkcolor);
+    & h2 {
+      margin-block-end: 36px;
     }
     &:before {
       pointer-events:none;
@@ -57,12 +60,6 @@
       content:"";
       top:10px;
       left:20px;
-    }
-    & h2 {
-      margin-block-start: 40px;
-      text-transform: capitalize;
-      padding-block: 1.5em 1em;
-      font-size: 2rem;
     }
     &>.textblock {
       overflow-y: scroll;
@@ -95,29 +92,29 @@ a.modal__close {
   padding:5px;
 }
 @media screen and (max-width: 800px) {
-    .modalcontainer {
-        &>.modal {
-            flex-direction:column;
-            align-items: center;
-            overflow: auto;
-            height:95cqh;
-            width:95cqw;
-            &>.modal__close {
-                align-self:flex-end;
-                position:sticky;
-            }
-            &>img {
-                height:50cqh;
-                width: auto;
-                max-width: 100cqw;
-            }
-            &>.text {
-                max-height: none;
-                overflow: clip;
-                &>h2 {
-                    margin-block-start: unset;
-                }
-            }
+  .modalcontainer {
+    &>.modal {
+      flex-direction:column;
+      align-items: center;
+      overflow: auto;
+      height:95cqh;
+      width:95cqw;
+      &>.modal__close {
+        align-self:flex-end;
+        position:sticky;
+      }
+      &>img {
+        height:50cqh;
+        width: auto;
+        max-width: 100cqw;
+      }
+      &>.textblock {
+        max-height: none;
+        overflow: clip;
+        &>h2 {
+          margin-block-start: unset;
         }
+      }
     }
+  }
 }
