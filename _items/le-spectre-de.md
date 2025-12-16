@@ -2,7 +2,7 @@
 objectid: 
 order: 89
 parentid: 9
-itemimage: 
+itemimage: Annex-Birri-P76-N70_01m
 itemthumbnail: 
 attr: 
 orig_link: 

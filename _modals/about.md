@@ -3,7 +3,6 @@ order: 1
 anchor: about
 title: About
 ---
-
 > [Before the 1960s] I kept creating things, but only sporadically. Then, in the late 1960s, this kind of pictorial monster, this pictorial dragon that lives inside me, is reborn, and that dragon starts to paint again. That’s the decade of the “matérica” series [...] it’s above all a rediscovery of color, a rediscovery of the painter. I paint using every technique imaginable. [^1]
 
 

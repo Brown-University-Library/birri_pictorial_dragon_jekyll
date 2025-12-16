@@ -2,7 +2,7 @@
 objectid: 
 order: 115
 parentid: 12
-itemimage: BIRRI-OB06XXF03-P79-N04-01md
+itemimage: BIRRI-OB06XXF03P79N04-01m
 itemthumbnail: 
 attr: 
 orig_link: 

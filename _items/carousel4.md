@@ -2,7 +2,7 @@
 objectid: carousel4
 order: 92
 parentid: 9
-itemimage: BIRRI-OB03XF14_003m
+itemimage: BIRRI-OB03XF14_03m
 itemthumbnail: 
 attr: 
 orig_link: 

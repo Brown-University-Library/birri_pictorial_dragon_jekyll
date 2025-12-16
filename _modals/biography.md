@@ -3,7 +3,7 @@ order: 3
 anchor: biography
 title: Biography
 ---
-Fernando Birri
+### Fernando Birri
 
 Argentine film director, artist, theorist, educator and poet Fernando Birri (March 13, 1925–December 27, 2017), who Colombian novelist and Nobel laureate Gabriel García Márquez called the *Gran papá del Nuevo Cine Latinoamericano*, was a foundational figure in the New Latin American Film movement. This politically engaged cinema, advocating left-wing ideology and a renewal of aesthetic form, shaped the principles of Third Cinema, a revolutionary cinematic movement committed to social critique through the portrayal of the disadvantaged. 
 
