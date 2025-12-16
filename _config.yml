@@ -1,0 +1,49 @@
+title: "A Pictorial Dragon: The Work of Fernando Birri"
+description: >- # this means to ignore newlines until "baseurl:"
+  Write an awesome description for your new site here. You can edit this
+  line in _config.yml. It will appear in your document head meta (for
+  Google search results) and in your feed.xml site description.
+baseurl: "" # the subpath of your site, e.g. /blog
+url: "" # the base hostname & protocol for your site, e.g. http://example.com
+
+# Build settings
+plugins:
+  - jekyll-feed
+
+item_img_path: img/itemimgs/
+img_sizes:
+  - 400
+  - 700
+  - 1000
+  - 2000
+  - 3000
+
+collections:
+  sections:
+    sort_by: order
+  modals:
+    sort_by: order
+  cases:
+    sort_by: order
+    output: true;
+  items:
+    sort_by: order
+    output: true;
+  carousel_images:
+    sort_by: order
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: base
+  - scope:
+      path: ""
+      type: "cases"
+    values:
+      layout: case
+  - scope:
+      path: ""
+      type: "items"
+    values:
+      layout: item

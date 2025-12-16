@@ -1,0 +1,50 @@
+---
+layout: base
+---
+<section id="item">
+  {% if page.objectid contains "carousel" %}
+    {% include carousel_item.html %}
+  {% else %}
+    {% assign srcsetimg = page.itemimage %}
+    {% include imgsrcset.html %}
+    {% assign imageitem = page %}
+    <div class="imgbox"{% if imgid %}id="{{ imgid }}"{% endif %}>
+      {% include wrappedimg.html %}
+    </div>
+  {% endif %}
+  <div id="itemdescbox">
+    <details >
+      <summary>
+        <span><h2>{{ page.title | markdownify }}</h2>
+          {% if page.orig_link -%}
+          <a
+              href="{{ page.orig_link }}"
+              id="#topleveloriglink"
+              target="_blank"
+              >
+              View original record
+          </a>
+            {%- endif %}
+        </span>
+      </summary>
+      <div id="itemdesc">
+        {% if page.attr -%}
+        <p>
+        {{ page.attr | newline_to_br }}
+        </p>
+        <br>
+        {%- endif %}
+        <p>
+        {{ content }}
+        </p>
+      </div>
+    </details>
+  </div>
+  {% assign returnicon = "⮌" %}
+  {% assign previcon = "＜" %}
+  {% assign nexticon = "＞" %}
+  {% if page.prev_url == parentcase.url %}{% assign previcon = returnicon %}{% endif %}
+  {% if page.next_url == parentcase.url %}{% assign nexticon = returnicon %}{% endif %}
+  <a href="{{ baseurl }}/{ page.prev_url }}" class="nextprev" id="prev">{{ previcon }}</a>
+  <a href="{{ baseurl }}/{ page.next_url }}" class="nextprev" id="next">{{ nexticon }}</a>
+</section>

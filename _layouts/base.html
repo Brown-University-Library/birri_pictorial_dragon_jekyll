@@ -1,0 +1,35 @@
+{% include baseurl.html %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>
+      {{ site.title }}
+  </title>
+  <link rel="stylesheet" href="{{ baseurl }}/css/styles.css">
+  <link rel="stylesheet" href="{{ baseurl }}/css/modal.css">
+  <link rel="stylesheet" href="{{ baseurl }}/css/item.css">
+  <link rel="stylesheet" href="{{ baseurl }}/css/carousel.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="exhibit information">
+      <ul>
+        {%- for modal in site.modals -%}
+        <li>
+          <a href="#{{ modal.anchor }}">
+            {{ modal.title }}
+          </a>
+        </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  </header>
+  <main>
+  {{ content }}
+  </main>
+  {%- for modaldata in site.modals -%}
+    {%- include modal.html -%}
+  {%- endfor -%}
+</body>
+</html>

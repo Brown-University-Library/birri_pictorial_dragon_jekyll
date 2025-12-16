@@ -1,0 +1,20 @@
+{% include baseurl.html %}
+      <details id="exhibit-nav">
+        <summary>Navigation</summary>
+        <nav>
+          <ul>
+            {%- for section in site.sections %}
+            <li>
+              <p>{{ section.title }}</p>
+              <ul>
+                {%- for case in site.cases %}
+                {%- if case.parentid == section.objectid -%}
+                <li><a href="{{ baseurl }}{{ case.url }}">{{ case.title }}</a></li>
+                {%- endif %}
+                {%- endfor %}
+              </ul>
+            </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      </details>

@@ -1,0 +1,14 @@
+{%- if modaldata %}{% assign modalid = modaldata.anchor %}{% endif -%}
+<section
+  class="{% if modalinplace %}inplace {% endif %}modalcontainer"
+  id="{{ modalid }}"
+>
+  <div class="modal">
+    {% include modal_close.html %}
+    {% if modaldata %}{% include textmodal.html %}
+    {% else %}
+    {%- if modaltitle %}<h2 class="modaltitle">{{ modaltitle }}</h2>{% endif -%}
+    {{ modalcontent }}
+    {% endif %}
+  </div>
+</section>

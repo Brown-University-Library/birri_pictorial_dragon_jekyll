@@ -1,0 +1,23 @@
+---
+layout: base
+---
+  {%- include intropanel.html %}
+      <nav id="item-nav" aria-label="exhibit content">
+        <ul>
+          {% for item in site.items -%}
+          {% assign srcsetimg = item.itemimage %}
+          {% include imgsrcset.html %}
+          {% if item.parentid == page.objectid -%}
+          <li>
+            <a href="{{ baseurl }}{{ item.url }}">
+              <img
+                srcset="{{ srcset }}"
+                sizes="(width > 900px) 10vw, (width <= 900px) 50vw"
+                alt="{{ item.alttest }}"
+              >
+            </a>
+          </li>
+          {%- endif %}
+          {%- endfor -%}
+        </ul>
+      </nav>

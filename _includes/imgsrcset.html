@@ -1,0 +1,11 @@
+{% include baseurl.html %}
+{% assign srcset = '' %}
+{% capture srcset %}
+{% for size in site.img_sizes %}
+{% if srcsetimg %}
+{{ baseurl
+}}/{{site.item_img_path
+}}{{size }}px/{{size}}px_{{ srcsetimg | uri_escape }}.webp {{size}}w,
+{% endif %}
+{% endfor %}
+{% endcapture %}

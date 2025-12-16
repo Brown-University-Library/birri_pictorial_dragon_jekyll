@@ -1,0 +1,33 @@
+---
+layout: base
+---
+  {%- include intropanel.html -%}
+  <section id="maincontent">
+    <nav id="main-nav" aria-label="exhibit content">
+      <ul>
+        {%- for section in site.sections -%}
+        {%- assign srcsetimg = section.anchor_image -%}
+        {%- include imgsrcset.html -%}
+        <li>
+          <a href="#{{ section.slug }}">
+            <p>{{ section.title }}</p>
+            <img
+              srcset="{{ srcset }}"
+              sizes="(width > 900px) 44vw, (width <= 900px) 50vw"
+              alt="{{ section.imgalt }}"
+            />
+          </a>
+        </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+    {%- for section in site.sections -%}
+      {%- capture modalcontent -%}
+      {% include section.html %}
+      {%- endcapture -%}
+      {%- assign modalid = section.slug -%}
+      {%- assign modaltitle = section.title -%}
+      {%- assign modalinplace = true -%}
+      {%- include modal.html -%}
+    {%- endfor -%}
+  </section>

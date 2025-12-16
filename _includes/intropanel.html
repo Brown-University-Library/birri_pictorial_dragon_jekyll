@@ -1,0 +1,10 @@
+    <section id="intro">
+      <hgroup>
+        <h1>{{ page.title | markdownify }}</h1>
+        {{ page.subtitle | markdownify }}
+      </hgroup>
+      <div class="textblock">
+        {{ content }}
+      </div>
+      {% include sitenav.html %}
+    </section>

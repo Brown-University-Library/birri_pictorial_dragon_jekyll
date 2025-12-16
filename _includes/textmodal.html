@@ -1,0 +1,15 @@
+    {% if modaldata.img %}
+      <img
+        src="{{ base }}/{{ modaldata.img }}"
+        alt="{{ modaldata.imgalt }}"
+      />
+    {% endif %}
+    <div class="textblock">
+        <h2>{{ modaldata.title }}</h2>
+        {{ modaldata.content | markdownify }}
+        {% if modaldata.links %}<ul>
+            {% for link in modaldata.links %}<li>
+                <a href="{{ base }}{{ link.url }}">{{ link.text }}</a>
+            </li>{% endfor %}
+        </ul>{% endif %}
+    </div>

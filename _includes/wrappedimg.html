@@ -1,0 +1,40 @@
+    <div class="imgwrapper"> 
+      {% assign zoommodalid = "zoom" %}
+      {% if is_carousel %}
+        {% assign zoommodalid = imageitem.objectid | append: "zoom" %}
+      {% endif %}
+      <a href="#{{ zoommodalid }}" >
+        <img
+            srcset="{{ srcset }}"
+            sizes="(width > 900px) 100vw, (width <= 900px) 100vw"
+            alt="{{ imageitem.alt_text | default: imageitem.description | default: imageitem.title | escape }}"
+            class="img-fluid"
+            />
+      </a>
+      {% if is_carousel %}
+        {% if prevobj.parentid == page.objectid %}
+        {% assign prev = site.carousel_images[prev_i].objectid %}
+        <a class="carouselbtn prev" href="#{{ prev }}"></a>
+        {% endif %}
+        {% if nextobj.parentid == page.objectid %}
+        {% assign next = nextobj.objectid %}
+        <a class="carouselbtn next" href="#{{ next }}"></a>
+        {% endif %}
+      {% endif %}
+        {% if imageitem.boxes %}
+          {% include hotboxes.html %}
+        {% endif %}
+        {% if imageitem.hotspots %}
+          {% include hotspots.html %}
+        {% endif %}
+  {% capture zoommodallinks %}
+  {% if page.orig_link %}
+  <a href="{{ page.orig_link }}" class="original_link" target="_blank"
+                                                       >View original record</a>
+  {% endif %}
+  {% endcapture %}
+  {% assign zoommodalimg = imageitem.image %}
+  {% assign zoommodalalt = imageitem.image_alt_text %}
+  {% if page.extra_zoom %}{% assign zoommodalextra = true %}{% else %}{% assign zoommodalextra = false %}{% endif %}
+  {% include zoommodal.html %}
+  </div>

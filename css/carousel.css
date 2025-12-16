@@ -1,0 +1,39 @@
+#carousel {
+  display:flex;
+  flex: 1;
+  container-type: size;
+  padding: 1em;
+  overflow-x: scroll;
+  scroll-snap-type: x mandatory;
+  scroll-snap-stop: always;
+  scroll-behavior: smooth;
+  &>div.imgbox {
+    flex:1;
+    container-type: unset;
+    scroll-snap-align: start;
+    min-width: 100cqw;
+  }
+  & .carouselbtn {
+    --_size: 20px;
+    --_margin: 10px;
+    position: absolute;
+    bottom: var(--_margin);
+    padding: 0;
+    border: var(--_size) solid transparent;
+    border-left: none;
+    border-right: var(--_size) solid white;
+    height: 0;
+    left: calc(-1 * (var(--_size) + var(--_margin)));
+    &.next {
+      right: calc(-1 * (var(--_size) + var(--_margin)));
+      left: unset;
+      border-left: var(--_size) solid white;
+      border-right: none;
+    }
+  }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  #carousel {
+    scroll-behavior: auto;
+  }
+}

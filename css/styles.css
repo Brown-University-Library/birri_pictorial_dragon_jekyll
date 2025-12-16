@@ -1,0 +1,303 @@
+:root {
+  --keycolor: #0d4b5e;
+  --accentcolor1: #0c5b32;
+  --accentcolor2: #150e6f;
+  --bgcolor: #4d686b;
+  --headerfonts: Bell MT, sans-serif;
+  --headercolor: var(--keycolor);
+  --textbgcolor: #edece3;
+  --navigationcolor: var(--keycolor);
+  --cardcolor: var(--keycolor);
+  --altcardcolor: var(--cardcolor);
+  --bodyfonts: sans-serif;
+  --textcolwidth: 40em;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  background: var(--bgcolor);
+  color: black;
+  margin: 0;
+  font-family: var(--bodyfonts);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100lvh;
+}
+p,h1,h2,h3,h4,h5,h6,p+ul {
+  max-width: var(--textcolwidth);
+  &>p {
+    margin:0;
+  }
+}
+header {
+  &>nav>ul {
+    list-style: none;
+    display: flex;
+    flex-flow: row wrap;
+    margin:0;
+    padding:0;
+    justify-content: center;
+    gap: 0 1em;
+    font-size: 1.1em;
+    background: black;
+    color: lightblue;
+    &>li {
+      padding: 1em;
+      text-align: center;
+      align-self: center;
+      &>a {
+        color: inherit;
+      }
+    }
+  }
+}
+.textblock {
+  overflow-y:scroll;
+  display: grid;
+  --_margin: 40px;
+  grid-template-columns: [full-start] var(--_margin) [content-start] 1fr [content-end] var(--_margin) [full-end];
+  &>* {
+    grid-column: content;
+  }
+  &>p {
+    margin-block: 30px;
+  }
+  &>blockquote {
+    padding-inline-start: 10px;
+    border-inline-start: 2px solid var(--accentcolor1);
+    margin-inline-start: 10px;
+  }
+  & .footnotes {
+    & li {
+      margin-block: 16px;
+    }
+    & p {
+      display: inline;
+    }
+    & li::marker {
+      display: inline;
+    }
+    & ol {
+      padding-inline-start: 20px;
+    }
+  }
+  & li:target, & sup:target {
+    scroll-margin-top: 100px;
+    padding: var(--_padding) var(--_padding) 4px;
+    border: var(--_border) solid var(--accentcolor1);
+    background: rgba(255,255,255,0.5);
+    border-radius: 5px;
+    position: relative;
+    --_bgcolor: var(--accentcolor1);
+    --_width: 25px;
+    --_padding: 2px;
+    --_border: 3px;
+    &>p {
+      margin: 0;
+    }
+  }
+  & > :first-child {
+    margin-block-start: 40px;
+  }
+  & > :last-child {
+    margin-block-end: 60px;
+  }
+}
+#maincontent {
+  display: flex;
+  flex-grow: 2;
+}
+main {
+  display: flex;
+  flex-flow: row wrap;
+  height:0;
+  flex-grow:1;
+  container-type: size;
+}
+#maincontent {
+  position: relative;
+}
+#main-nav {
+  & > ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    list-style: none;
+    min-height: 500px;
+    height: 100%;
+    &>li {
+      margin-block-end:0;
+      &>a {
+        position: relative;
+        display:flex;
+        flex-direction:column-reverse;
+        height: 100%;
+        &>img {
+          flex-grow:1;
+          width: 100%;
+          height:0;
+          object-fit: cover;
+          object-position: center;
+        }
+      }
+    }
+  }
+}
+#intro {
+  font-size: 1.1em;
+  --_bgcolor: var(--textbgcolor);
+  background: var(--_bgcolor);
+  color: lch(from var(--_bgcolor) calc((49.44 - l) * infinity) 0 0);
+  position:relative;
+  display:flex;
+  flex-basis: 23em;
+  flex-grow: 1;
+  flex-flow: column;
+  &>* {
+    padding-inline: 2em;
+  }
+  & .textblock {
+    padding: 0;
+    flex: 1;
+    flex-basis: 0;
+  }
+  & h1 {
+    padding: 0;
+    text-transform:uppercase;
+    line-height: 1em;
+    font-weight: inherit;
+  }
+  &>hgroup {
+    font-weight: 800;
+    font-family:var(--headerfonts);
+    font-size: 1.4em;
+    text-align: center;
+    text-wrap: balance;
+    padding: 0;
+    padding-block: 1em 0.7em;
+    --_bgcolor: var(--headercolor);
+    background: var(--_bgcolor);
+    color: lch(from var(--_bgcolor) calc((49.44 - l) * infinity) 0 0);
+    &>p {
+      font-size: 1.2em;
+      font-weight: 600;
+    }
+    &>h1,&>p {
+      margin:0;
+      margin-inline: 0.3em;
+      margin-block-end: 0.2em;
+    }
+  }
+}
+#intro #exhibit-nav {
+  flex-basis: 15em;
+  color: white;
+  background: var(--navigationcolor);
+  padding: 1em;
+  flex: 0;
+  & a {
+    color:inherit
+  }
+}
+#case-nav, #item-nav, #main-nav {
+  overflow-y: scroll;
+  flex-basis: 55%;
+  flex-grow:1;
+  --gaps: 1em;
+  &>*{
+    padding: calc(var(--gaps) * 1.2);
+  }
+  &>ul {
+    gap: var(--gaps);
+    margin: 0;
+    font-size: 1.5em;
+    & a {
+      text-decoration:none;
+      font-weight: 500;
+      font-family: var(--headerfonts);
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+      &>p {
+        --_bgcolor: var(--cardcolor);
+        background: var(--_bgcolor);
+        color: lch(from var(--_bgcolor) calc((49.44 - l) * infinity) 0 0);
+        text-align:center;
+        margin:0;
+        padding: 13px 5px;
+        max-width: unset;
+      }
+    }
+  }
+}
+#item-nav {
+  height: 100cqh;
+  &>ul {
+    column-width: min(250px,100vw);
+    column-count: 2;
+    &>li {
+      display: block;
+      position: relative;
+      break-inside: avoid;
+      margin-block-end: var(--gaps);
+      &>a {
+        display: flex;
+        flex-flow: column;
+        height:100%;
+        &>img  {
+          width: 100%;
+          object-fit: cover;
+        }
+      }
+    }
+    &:has(li:first-child:nth-last-child(n+5)) {
+      column-count: 2;
+    }
+    &:has(li:first-child:nth-last-child(n+11)) {
+      column-count: 3;
+    }
+    &:has(li:first-child:nth-last-child(n+16)) {
+      column-count: 4;
+    }
+  }
+}
+#case-nav {
+  &>ul {
+    /* display: flex; */
+    /* flex-flow: row wrap; */
+    /* activate the 2nd column after 7 items*/
+    display:grid;
+    grid-auto-columns:1fr;
+    & > li:first-child:nth-last-child(n+3) ~ :nth-child(2) {
+      grid-column: 2;
+    }
+    /* activate the 3rd column after 12 items*/
+    & > li:first-child:nth-last-child(n+6) ~ :nth-child(3) {
+      grid-column: 3;
+    }
+    container-type: size;
+    height: 100%;
+    &>li {
+      display: block;
+      position: relative;
+      break-inside: avoid;
+      flex-grow: 1;
+      flex-basis: 30cqw;
+      min-width:300px;
+      height: calc(50cqh - var(--gaps));
+      &>a {
+        display: flex;
+        flex-flow: column-reverse;
+        height:100%;
+        &>img  {
+          object-fit: cover;
+          height:100%;
+        }
+        &:nth-child(2)>div,&:nth-child(3)>div {
+          --_bgcolor: var(--altcardcolor);
+        }
+      }
+    }
+  }
+}
+

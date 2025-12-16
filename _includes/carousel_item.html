@@ -1,0 +1,18 @@
+<div id="carousel">
+{% for image in site.carousel_images
+  %}{% if image.parentid == page.objectid
+    %}{% assign next_i = forloop.index0 | plus: 1
+    %}{% assign prev_i = forloop.index0 | minus: 1
+    %}{% assign nextobj = site.carousel_images[next_i]
+    %}{% assign prevobj = site.carousel_images[prev_i]
+    %}{% assign srcsetimg = image.image
+    %}{% include imgsrcset.html -%}
+    {% assign is_carousel = true %}
+    {% assign imageitem = image %}
+    {% assign imgid = image.objectid %}
+    <div class="imgbox"{% if imgid %}id="{{ imgid }}"{% endif %}>
+      {% include wrappedimg.html %}
+    </div>
+  {%- endif
+%}{% endfor %}
+</div>
